@@ -36,7 +36,7 @@ Une ligne par étape, remplie pendant le travail.
 | 10:10 | 2      | Complétion des trous et des options d'équipement, test de validation de champs, test du focus de label                 |                         |                   |
 | 10:45 | 3      | Ajout de bootstrap dans les pages, amelioration du style de navigation, tableau et formulaire, mise en page des contenus |                         |                   |
 | 11:15 | 4      | Capture de chaque breakpoint et rangement des images, correction du tableu sur mobile.                                   |                         |                   |
-|       | 5      |                                                                                                                          |                         |                   |
+| 11:20 | 5      | Creation du page detail avec l'historique des prêts.                                                                    |                         |                   |
 |       | 6      |                                                                                                                          |                         |                   |
 
 ### Questions posées par le TP
@@ -73,8 +73,6 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ---
 
-
-
 ## 4. Erreurs et corrections
 
 | Symptôme ou message         | Cause trouvée                                    | Correction                                                                                                        | Comment l'éviter                                              |
@@ -85,8 +83,8 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ## 5. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : A
+- **Démarche suivie** : Ajout du bouton, ajout d'attribut `data-bs-theme` sur le document, écriture du script de changement de theme en remplaçant la valeur de l'attribut.
 - **Résultat** (captures dans `journal/seance-01/captures/`) :
 - **Limites constatées** :
 
