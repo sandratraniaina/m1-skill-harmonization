@@ -7,7 +7,7 @@ $equipements = $pdo->query(
 )->fetchAll();
 
 $errors = [];
-$selectedId = isset($_GET['equipement_id']) ? (int) $_GET['equipement_id'] : 0;
+$selectedId = isset($_GET['equipement']) ? (int) $_GET['equipement'] : 0;
 $values = [
   'emprunteur'    => '',
   'email'         => '',
@@ -76,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
       $pdo->commit();
 
-      header('Location: detail.php?id=' . $values['equipement_id'] . '&created=1', true, 303);
+      header('Location: liste.php', true, 303);
       exit;
     } catch (Throwable $e) {
       if ($pdo->inTransaction()) {
