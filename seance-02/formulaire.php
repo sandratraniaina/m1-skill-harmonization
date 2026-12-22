@@ -76,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
       $pdo->commit();
 
-      header('Location: liste.php', true, 303);
+      header('Location: detail.php?id=' . $values['equipement_id'], true, 303);
       exit;
     } catch (Throwable $e) {
       if ($pdo->inTransaction()) {

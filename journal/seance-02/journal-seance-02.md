@@ -117,13 +117,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Partie / niveau** : Partie 4, niveau 2
+- **Essai seul avant le prompt** : Lecture du cahier des charges : `$_GET['id']`, historique des prêts, code HTTP 404, bouton « Emprunter » conditionnel
+- **Prompt envoyé** : Demande de mise en place de `detail.php`
+- **Réponse retenue** : Validation stricte de l'ID entier positif, requêtes préparées (`equipements` et `prets` triés du plus récent au plus ancien), renvoi `404` si invalide ou absent,
+- **Réponse rejetée ou modifiée** : Refus de la première proposition qui mélangeait `header.php`/`footer.php` dans des sorties anticipées ; alignement du HTML sur la maquette demandée et correction du lien cassé `formulaire.phpindex.php?ref=VP-001`, affichage conditionnel du bouton « Emprunter »
+- **Vérification effectuée** : Relecture de la séparation logique/affichage et tests prévus dans le navigateur
+- **Apprentissage** : Isoler la validation, le statut HTTP et les requêtes en tête de script évite les inclusions répétées et garde le rendu HTML lisible^^.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
