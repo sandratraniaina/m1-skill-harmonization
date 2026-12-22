@@ -77,6 +77,18 @@ require __DIR__ . '/inc/header.php';
     </div>
   </div>
 
+  <?php if ($etat === 'Disponible'): ?>
+    <a href="formulaire.php?equipement=<?= (int) $equipement['id'] ?>" class="btn btn-primary">Emprunter</a>
+  <?php elseif ($etat === 'Prêté'): ?>
+    <form action="retour.php" method="post" class="d-flex flex-wrap gap-2 align-items-center">
+      <input type="hidden" name="equipement_id" value="<?= (int) $equipement['id'] ?>">
+      <label for="date_retour_effective" class="visually-hidden">Date de retour</label>
+      <input type="date" id="date_retour_effective" name="date_retour_effective"
+        class="form-control form-control-sm w-auto" value="<?= e(date('Y-m-d')) ?>" required>
+      <button type="submit" class="btn btn-success btn-sm">Enregistrer le retour</button>
+    </form>
+  <?php endif; ?>
+
   <section aria-labelledby="titre-historique">
     <h2 id="titre-historique" class="h5 mb-2">Historique des prêts</h2>
     <?php if (!$prets): ?>

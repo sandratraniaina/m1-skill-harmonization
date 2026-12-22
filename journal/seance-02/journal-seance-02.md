@@ -115,11 +115,27 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :
+- **Ligne de code sans échappement:**
+
+```php
+<?= $pret['emprunteur'] ?>
+```
+
 - **Valeur enregistrée** :
-- **Comportement observé dans la page** :
-- **Explication** :
+
+```html
+<script>alert('XSS')</script>
+```
+
+- **Comportement observé dans la page** : Le nom n'est pas affiché mais par contre, on reçoit une alerte avec le texte `XSS`
+- **Explication** : Le script est executé car il est interpreté en tant que script pas en tant que texte
 - **Correction appliquée et résultat** :
+
+```php
+<?= e($pret['emprunteur']) ?>
+```
+
+Maintenant, le ``<script>`alert('XSS')`</script>`` est affiché directement dans la page, pas executé en tant que script.
 
 ---
 
@@ -163,10 +179,11 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : A
+- **Démarche suivie** : Rejet des requête non `POST`, validation de l'id et de la date, execution de la transaction, pour vérifier l'équipement et le prêt ouvert, bloquer un retour antérieur à `date_sortie`, clôturer `date_retour_effective`, repasser l'état à `Disponible` et rediriger en `303` vers `detail.php.`
 - **Résultat** (captures dans `journal/seance-02/captures/`) :
 - **Limites constatées** :
+  - L'état de retour est forcée à "Disponible"
 
 ---
 
