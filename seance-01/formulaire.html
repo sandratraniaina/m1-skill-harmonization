@@ -10,50 +10,80 @@
 
 </head>
 
-<body>
-  <header>
-    <h1>Prêt de matériel</h1>
-    <nav>
-      <a href="index.html">Accueil</a>
-      <a href="liste.html">Équipements</a>
-      <a href="formulaire.html">Nouveau prêt</a>
+<body class="d-flex flex-column min-vh-100">
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-md bg-body-tertiary border-bottom">
+      <div class="container">
+        <a class="navbar-brand fw-semibold" href="index.html">Prêt de matériel</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navPrincipal" aria-controls="navPrincipal"
+                aria-expanded="false" aria-label="Afficher la navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navPrincipal">
+          <ul class="navbar-nav ms-auto gap-md-2">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Accueil</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="liste.html">Équipements</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="formulaire.html">Nouveau prêt</a>
+            </li>
+          </ul>
+        </div>
+      </div>
     </nav>
   </header>
 
-  <main>
-    <h2>Nouveau prêt</h2>
-    <form action="#" method="post">
+  <main class="container my-4 flex-grow-1">
+    <h1 class="h2 page-header">Nouveau prêt</h1>
 
-      <label for="emprunteur">Nom de l'emprunteur</label>
-      <input type="text" id="emprunteur" name="emprunteur" required>
+    <form action="#" method="post" class="row g-3">
+      <div class="col-12">
+        <label for="emprunteur" class="form-label">Nom de l'emprunteur</label>
+        <input type="text" id="emprunteur" name="emprunteur" class="form-control" required>
+      </div>
 
-      <label for="email">E-mail</label>
-      <input type="email" id="email" name="email" required>
+      <div class="col-12">
+        <label for="email" class="form-label">E-mail</label>
+        <input type="email" id="email" name="email" class="form-control" required>
+      </div>
 
-      <label for="equipement">Équipement</label>
-      <select id="equipement" name="equipement">
-        <option value="VP-001">Vidéoprojecteur</option>
-        <option value="PC-004">Ordinateur portable</option>
-        <option value="CAM-003">Caméra HD</option>
-        <option value="AUD-007">Micro sans fil</option>
-      </select>
+      <div class="col-12">
+        <label for="equipement" class="form-label">Équipement</label>
+        <select id="equipement" name="equipement" class="form-select">
+          <option value="VP-001">Vidéoprojecteur</option>
+          <option value="PC-014">Ordinateur portable</option>
+          <option value="CAM-003">Caméra HD</option>
+          <option value="AUD-007">Micro sans fil</option>
+        </select>
+      </div>
 
-      <label for="date_sortie">Date de sortie</label>
-      <input type="date" id="date_sortie" name="date_sortie" required>
+      <div class="col-md-6">
+        <label for="date_sortie" class="form-label">Date de sortie</label>
+        <input type="date" id="date_sortie" name="date_sortie" class="form-control" required>
+      </div>
 
-      <label for="date_retour">Retour prévu</label>
-      <input type="date" id="date_retour" name="date_retour" required>
+      <div class="col-md-6">
+        <label for="date_retour" class="form-label">Retour prévu</label>
+        <input type="date" id="date_retour" name="date_retour" class="form-control" required>
+      </div>
 
-      <label for="remarques">Remarques</label>
-      <textarea id="remarques" name="remarques" rows="3"></textarea>
+      <div class="col-12">
+        <label for="remarques" class="form-label">Remarques</label>
+        <textarea id="remarques" name="remarques" rows="3" class="form-control"></textarea>
+      </div>
 
-      <button type="submit">Enregistrer le prêt</button>
+      <div class="col-12">
+        <button type="submit" class="btn btn-primary">Enregistrer le prêt</button>
+      </div>
     </form>
-
   </main>
 
-  <footer>
-    <p>© 2026 ITUniversity</p>
+  <footer class="border-top mt-5 py-4 text-center text-muted small">
+    <div class="container">© 2026 ITUniversity</div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
