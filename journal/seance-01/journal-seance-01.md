@@ -35,7 +35,7 @@ Une ligne par étape, remplie pendant le travail.
 | 10:03 | 1      | Complétion des trous du fichier HTMl initiale, ajout de 3 autres équipement, validation du code HTML                  |                         |                   |
 | 10:10 | 2      | Complétion des trous et des options d'équipement, test de validation de champs, test du focus de label                 |                         |                   |
 | 10:45 | 3      | Ajout de bootstrap dans les pages, amelioration du style de navigation, tableau et formulaire, mise en page des contenus |                         |                   |
-|       | 4      |                                                                                                                          |                         |                   |
+| 11:15 | 4      | Capture de chaque breakpoint et rangement des images, correction du tableu sur mobile.                                   |                         |                   |
 |       | 5      |                                                                                                                          |                         |                   |
 |       | 6      |                                                                                                                          |                         |                   |
 
@@ -53,7 +53,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : La navigation se replie à partir de `767px` et moins. C'est la classe `navbar-expand-md` qui commande ce seuil.
 
 ---
 
