@@ -89,122 +89,67 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $pageTitle = 'Nouveau prêt | Prêt de matériel';
 $activePage = 'formulaire';
+require __DIR__ . '/inc/header.php';
 ?>
+<h1 class="h2 page-header">Nouveau prêt</h1>
 
-<!DOCTYPE html>
-<html lang="fr">
+<?php if ($errors): ?>
+  <div class="alert alert-danger" role="alert">
+    <ul class="mb-0">
+      <?php foreach ($errors as $err): ?>
+        <li><?= e($err) ?></li>
+      <?php endforeach; ?>
+    </ul>
+  </div>
+<?php endif; ?>
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Équipements | Prêt de matériel</title>
+<form action="formulaire.php" method="post" class="row g-3">
+  <div class="col-12">
+    <label for="emprunteur" class="form-label">Nom de l'emprunteur</label>
+    <input type="text" id="emprunteur" name="emprunteur" class="form-control"
+      value="<?= e($values['emprunteur']) ?>" required>
+  </div>
 
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link href="css/style.css" rel="stylesheet">
+  <div class="col-12">
+    <label for="email" class="form-label">E-mail</label>
+    <input type="email" id="email" name="email" class="form-control"
+      value="<?= e($values['email']) ?>" required>
+  </div>
 
-</head>
+  <div class="col-12">
+    <label for="equipement_id" class="form-label">Équipement</label>
+    <select id="equipement_id" name="equipement_id" class="form-select">
+      <?php foreach ($equipements as $eq): ?>
+        <?php if ($eq['etat'] == 'Disponible') { ?>
+          <?php $id = (int) $eq['id']; ?>
+          <option value="<?= $id ?>" <?= $values['equipement_id'] === $id ? ' selected' : '' ?>>
+            <?= e($eq['reference']) ?> — <?= e($eq['designation']) ?> (<?= e($eq['etat']) ?>)
+          </option>
+        <?php } ?>
+      <?php endforeach; ?>
+    </select>
+  </div>
 
-<body class="d-flex flex-column min-vh-100">
-  <header class="sticky-top">
-    <nav class="navbar navbar-expand-md bg-body-tertiary border-bottom">
-      <div class="container">
-        <a class="navbar-brand fw-semibold" href="index.php">Prêt de matériel</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navPrincipal"
-          aria-controls="navPrincipal" aria-expanded="false" aria-label="Afficher la navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navPrincipal">
-          <ul class="navbar-nav ms-auto gap-md-2">
-            <li>
-              <button id="theme-switch" type="button" class="btn btn-outline-secondary">
-                <i id="theme-icon" class="bi bi-sun-fill" aria-hidden="true"></i>
-              </button>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="index.php">Accueil</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="liste.php">Équipements</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="formulaire.php">Nouveau prêt</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-  </header>
+  <div class="col-md-6">
+    <label for="date_sortie" class="form-label">Date de sortie</label>
+    <input type="date" id="date_sortie" name="date_sortie" class="form-control"
+      value="<?= e($values['date_sortie']) ?>" required>
+  </div>
 
-  <main class="container my-4 flex-grow-1">
-    <h1 class="h2 page-header">Nouveau prêt</h1>
+  <div class="col-md-6">
+    <label for="date_retour_prevue" class="form-label">Retour prévu</label>
+    <input type="date" id="date_retour_prevue" name="date_retour_prevue" class="form-control"
+      value="<?= e($values['date_retour_prevue']) ?>" required>
+  </div>
 
-    <?php if ($errors): ?>
-      <div class="alert alert-danger" role="alert">
-        <ul class="mb-0">
-          <?php foreach ($errors as $err): ?>
-            <li><?= e($err) ?></li>
-          <?php endforeach; ?>
-        </ul>
-      </div>
-    <?php endif; ?>
+  <div class="col-12">
+    <label for="remarques" class="form-label">Remarques</label>
+    <textarea id="remarques" name="remarques" rows="3" class="form-control"><?= e($values['remarques']) ?></textarea>
+  </div>
 
-    <form action="formulaire.php" method="post" class="row g-3">
-      <div class="col-12">
-        <label for="emprunteur" class="form-label">Nom de l'emprunteur</label>
-        <input type="text" id="emprunteur" name="emprunteur" class="form-control"
-          value="<?= e($values['emprunteur']) ?>" required>
-      </div>
+  <div class="col-12">
+    <button type="submit" class="btn btn-primary">Enregistrer le prêt</button>
+  </div>
+</form>
 
-      <div class="col-12">
-        <label for="email" class="form-label">E-mail</label>
-        <input type="email" id="email" name="email" class="form-control"
-          value="<?= e($values['email']) ?>" required>
-      </div>
-
-      <div class="col-12">
-        <label for="equipement_id" class="form-label">Équipement</label>
-        <select id="equipement_id" name="equipement_id" class="form-select">
-          <?php foreach ($equipements as $eq): ?>
-            <?php if ($eq['etat'] == 'Disponible') { ?>
-              <?php $id = (int) $eq['id']; ?>
-              <option value="<?= $id ?>" <?= $values['equipement_id'] === $id ? ' selected' : '' ?>>
-                <?= e($eq['reference']) ?> — <?= e($eq['designation']) ?> (<?= e($eq['etat']) ?>)
-              </option>
-            <?php } ?>
-          <?php endforeach; ?>
-        </select>
-      </div>
-
-      <div class="col-md-6">
-        <label for="date_sortie" class="form-label">Date de sortie</label>
-        <input type="date" id="date_sortie" name="date_sortie" class="form-control"
-          value="<?= e($values['date_sortie']) ?>" required>
-      </div>
-
-      <div class="col-md-6">
-        <label for="date_retour_prevue" class="form-label">Retour prévu</label>
-        <input type="date" id="date_retour_prevue" name="date_retour_prevue" class="form-control"
-          value="<?= e($values['date_retour_prevue']) ?>" required>
-      </div>
-
-      <div class="col-12">
-        <label for="remarques" class="form-label">Remarques</label>
-        <textarea id="remarques" name="remarques" rows="3" class="form-control"><?= e($values['remarques']) ?></textarea>
-      </div>
-
-      <div class="col-12">
-        <button type="submit" class="btn btn-primary">Enregistrer le prêt</button>
-      </div>
-    </form>
-  </main>
-
-  <footer class="border-top mt-5 py-4 text-center text-muted small">
-    <div class="container">© 2026 ITUniversity</div>
-  </footer>
-
-  <script src="script/theme-toggler.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-
-</html>
+<?php require __DIR__ . '/inc/footer.php'; ?>
