@@ -32,10 +32,10 @@
               <a class="nav-link" href="index.php">Accueil</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="liste.phpindex.php">Équipements</a>
+              <a class="nav-link active" aria-current="page" href="liste.php">Équipements</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="formulaire.phpindex.php">Nouveau prêt</a>
+              <a class="nav-link" href="formulaire.php">Nouveau prêt</a>
             </li>
           </ul>
         </div>

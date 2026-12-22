@@ -13,7 +13,7 @@ $values = [
   'email'         => '',
   'equipement_id' => $selectedId,
   'date_sortie'   => date('Y-m-d'),
-  'date_retour'   => '',
+  'date_retour_prevue'   => '',
   'remarques'     => '',
 ];
 
@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $values['email']         = trim((string) ($_POST['email'] ?? ''));
   $values['equipement_id'] = (int) ($_POST['equipement_id'] ?? 0);
   $values['date_sortie']   = trim((string) ($_POST['date_sortie'] ?? ''));
-  $values['date_retour']   = trim((string) ($_POST['date_retour'] ?? ''));
+  $values['date_retour_prevue']   = trim((string) ($_POST['date_retour_prevue'] ?? ''));
   $values['remarques']     = trim((string) ($_POST['remarques'] ?? ''));
 
   if ($values['emprunteur'] === '') {
@@ -33,11 +33,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   }
 
   $dSortie = DateTimeImmutable::createFromFormat('Y-m-d', $values['date_sortie']);
-  $dRetour = DateTimeImmutable::createFromFormat('Y-m-d', $values['date_retour']);
+  $dRetour = DateTimeImmutable::createFromFormat('Y-m-d', $values['date_retour_prevue']);
   if (!$dSortie || $dSortie->format('Y-m-d') !== $values['date_sortie']) {
     $errors[] = "La date de sortie est invalide.";
   }
-  if (!$dRetour || $dRetour->format('Y-m-d') !== $values['date_retour']) {
+  if (!$dRetour || $dRetour->format('Y-m-d') !== $values['date_retour_prevue']) {
     $errors[] = "La date de retour prévue est invalide.";
   }
   if ($dSortie && $dRetour && $dRetour < $dSortie) {
@@ -59,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       $pdo->beginTransaction();
 
       $stmtInsert = $pdo->prepare(
-        'INSERT INTO prets (equipement_id, emprunteur, email, date_sortie, date_retour, remarques)
+        'INSERT INTO prets (equipement_id, emprunteur, email, date_sortie, date_retour_prevue, remarques)
                  VALUES (?, ?, ?, ?, ?, ?)'
       );
       $stmtInsert->execute([
@@ -67,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $values['emprunteur'],
         $values['email'],
         $values['date_sortie'],
-        $values['date_retour'],
+        $values['date_retour_prevue'],
         $values['remarques'] !== '' ? $values['remarques'] : null,
       ]);
 
@@ -82,7 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       if ($pdo->inTransaction()) {
         $pdo->rollBack();
       }
-      $errors[] = "Erreur lors de l'enregistrement du prêt.";
+      $errors[] = "Erreur lors de l'enregistrement du prêt: " . $e;
     }
   }
 }
@@ -183,9 +183,9 @@ $activePage = 'formulaire';
       </div>
 
       <div class="col-md-6">
-        <label for="date_retour" class="form-label">Retour prévu</label>
-        <input type="date" id="date_retour" name="date_retour" class="form-control"
-          value="<?= e($values['date_retour']) ?>" required>
+        <label for="date_retour_prevue" class="form-label">Retour prévu</label>
+        <input type="date" id="date_retour_prevue" name="date_retour_prevue" class="form-control"
+          value="<?= e($values['date_retour_prevue']) ?>" required>
       </div>
 
       <div class="col-12">
