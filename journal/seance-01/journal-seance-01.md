@@ -30,20 +30,20 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 Une ligne par étape, remplie pendant le travail.
 
-| Heure | Partie | Actions réalisées                                                                                      | Difficulté rencontrée | Solution trouvée |
-| ----- | ------ | -------------------------------------------------------------------------------------------------------- | ----------------------- | ----------------- |
-| 10:03 | 1      | Complétion des trous du fichier HTMl initiale, ajout de 3 autres équipement, validation du code HTML  |                         |                   |
-| 10:10 | 2      | Complétion des trous et des options d'équipement, test de validation de champs, test du focus de label |                         |                   |
-|       | 3      |                                                                                                          |                         |                   |
-|       | 4      |                                                                                                          |                         |                   |
-|       | 5      |                                                                                                          |                         |                   |
-|       | 6      |                                                                                                          |                         |                   |
+| Heure | Partie | Actions réalisées                                                                                                      | Difficulté rencontrée | Solution trouvée |
+| ----- | ------ | ------------------------------------------------------------------------------------------------------------------------ | ----------------------- | ----------------- |
+| 10:03 | 1      | Complétion des trous du fichier HTMl initiale, ajout de 3 autres équipement, validation du code HTML                  |                         |                   |
+| 10:10 | 2      | Complétion des trous et des options d'équipement, test de validation de champs, test du focus de label                 |                         |                   |
+| 10:45 | 3      | Ajout de bootstrap dans les pages, amelioration du style de navigation, tableau et formulaire, mise en page des contenus |                         |                   |
+|       | 4      |                                                                                                                          |                         |                   |
+|       | 5      |                                                                                                                          |                         |                   |
+|       | 6      |                                                                                                                          |                         |                   |
 
 ### Questions posées par le TP
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
-> Réponse : `meta viewport` sert á indiquer au navigateur mobile comment adapter la largeur du viewport à celle de l'appareil pour l'affichage de la page afin d'éviter la réduction du contenu que les navigateurs mobile affichent par défaut comme une page conçue pour un écran d'ordinateur.  
+> Réponse : `meta viewport` sert á indiquer au navigateur mobile comment adapter la largeur du viewport à celle de l'appareil pour l'affichage de la page afin d'éviter la réduction du contenu que les navigateurs mobile affichent par défaut comme une page conçue pour un écran d'ordinateur.
 >
 > On sépare `thead` et `tbody` afin d'améliorer l'accessibilité et la lisibilité du DOM.
 
@@ -63,27 +63,17 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
-- **Apprentissage** (une phrase, avec vos mots) :
-
-### Échange n° 2
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+- **Partie / niveau** : Partie 3, Niveau 2
+- **Essai seul avant le prompt** (durée, résultat) : Lu le code Bootstrap et repéré des classes inconnues sans en maîtriser l'effet exact.
+- **Prompt envoyé** : Demande de definition des classes inconnues comme `navbar-brand`, `bg-body-tertiary`, ...
+- **Réponse retenue** (résumé) : Definition des classes inconnues
+- **Réponse rejetée ou modifiée**, avec la raison : Aucune
+- **Vérification effectuée** (documentation, test dans le navigateur, validateur) : Lecture des documentations, tester dans devtools
+- **Apprentissage** (une phrase, avec vos mots) : Utilisation et distinction des composants et classes Bootstrap.
 
 ---
+
+
 
 ## 4. Erreurs et corrections
 
