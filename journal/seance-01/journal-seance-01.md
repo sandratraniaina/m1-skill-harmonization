@@ -30,14 +30,14 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 Une ligne par étape, remplie pendant le travail.
 
-| Heure | Partie | Actions réalisées                                                                                     | Difficulté rencontrée | Solution trouvée |
-| ----- | ------ | ------------------------------------------------------------------------------------------------------- | ----------------------- | ----------------- |
-| 10:03 | 1      | Complétion des trous du fichier HTMl initiale, ajout de 3 autres équipement, validation du code HTML |                         |                   |
-|       | 2      |                                                                                                         |                         |                   |
-|       | 3      |                                                                                                         |                         |                   |
-|       | 4      |                                                                                                         |                         |                   |
-|       | 5      |                                                                                                         |                         |                   |
-|       | 6      |                                                                                                         |                         |                   |
+| Heure | Partie | Actions réalisées                                                                                      | Difficulté rencontrée | Solution trouvée |
+| ----- | ------ | -------------------------------------------------------------------------------------------------------- | ----------------------- | ----------------- |
+| 10:03 | 1      | Complétion des trous du fichier HTMl initiale, ajout de 3 autres équipement, validation du code HTML  |                         |                   |
+| 10:10 | 2      | Complétion des trous et des options d'équipement, test de validation de champs, test du focus de label |                         |                   |
+|       | 3      |                                                                                                          |                         |                   |
+|       | 4      |                                                                                                          |                         |                   |
+|       | 5      |                                                                                                          |                         |                   |
+|       | 6      |                                                                                                          |                         |                   |
 
 ### Questions posées par le TP
 
@@ -49,7 +49,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
+> Réponse : La différence entre `id` et `name` est que `id` est un identifiant unique dans tout le document HTML qui est utile au CSS, au JS et á l'attribut `for` du balise `label` tandis que `name` est un clé envoyée dans la requêtte HTTP lors de la soummission de formulaire. Dans ce cas, c'est `name`  qui servira à PHP car cela determine les clés du tableau `$_POST`.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
