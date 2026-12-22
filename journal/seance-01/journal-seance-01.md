@@ -43,7 +43,9 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
-> Réponse :
+> Réponse : `meta viewport` sert á indiquer au navigateur mobile comment adapter la largeur du viewport à celle de l'appareil pour l'affichage de la page afin d'éviter la réduction du contenu que les navigateurs mobile affichent par défaut comme une page conçue pour un écran d'ordinateur.  
+>
+> On sépare `thead` et `tbody` afin d'améliorer l'accessibilité et la lisibilité du DOM.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
