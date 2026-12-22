@@ -77,9 +77,9 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ## 4. Erreurs et corrections
 
-| Symptôme ou message | Cause trouvée | Correction | Comment l'éviter |
-| -------------------- | -------------- | ---------- | ----------------- |
-|                      |                |            |                   |
+| Symptôme ou message         | Cause trouvée                                    | Correction                                                                                                        | Comment l'éviter                                              |
+| ---------------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Le tableau déborde à 368px | Largeur du tableau supérieure au viewport mobile | `table-responsive` et `text-nowrap` sur les pastilles/actions (scroll interne si l'écran reste trop étroit) | Tester systématiquement à 360 px dans DevTools le responsive |
 
 ---
 
