@@ -191,47 +191,63 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
+* `GET`: Transmet les paramètres sur l'URL et utilisé pour la recherche
+* `POST`: Envoie les données dans le corps de la requête et utilisé pour la création de prêts et le retour
+
 **2. Pourquoi une requête préparée plutôt qu'une concaténation ?**
+
+En utilisant requête préparée, les valeur fournies sont traitée comme texte ou donnée ce qui assure que la requête ne peut être modifiée.	
 
 **3. Rôle de `htmlspecialchars`, et faille évitée**
 
+``htmlspecialchars`` encode les charactères spéciaux avant l'affichage afin qu'ils soient traités comme texte.
+
+Cela évite la faille `XSS` stockés (exemple: nom emprunteur)
+
 **4. Pourquoi rediriger après un POST réussi ?**
+
+On redirige après un POST réussi afind d'éviter le doublement d'enregistrement.
 
 **5. Différence entre `include` et `require`**
 
+`include` emmet seulement un warning si le fichier demandé n'est pas trouvable tandis que `require` afficher une érreur et stope l'execution du code.
+
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
+
+* La logique métier, le controle HTTP aisni que les rendu HTML sont tous dans un même fichier.
+* Il n'y a pas de séparation de logique.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
+- **Une notion maintenant claire** : Faille XSS, Requête preparée, gestion des requêtes
 - **Une notion encore floue** :
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 40%
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1.
-  2.
-  3.
+  1. Le footer et header (balise separées)
+  2. L'inclusion de l'header et footer
+  3. Pas de separation des logiques
 - **Question à poser en début de séance 3** :
 
 ### Niveau perçu après la séance
 
 | Compétence                             | 1  | 2  | 3  | 4  |
 | --------------------------------------- | -- | -- | -- | -- |
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO         | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées                   | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST         | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS             | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☒ |
+| Connexion et requêtes avec PDO         | ☐ | ☐ | ☐ | ☒ |
+| Requêtes préparées                   | ☐ | ☐ | ☐ | ☒ |
+| Traitement d'un formulaire POST         | ☐ | ☐ | ☐ | ☒ |
+| Échappement et failles XSS             | ☐ | ☐ | ☐ | ☒ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public
-- [ ] Captures dans `journal/seance-02/captures/`
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
-- [ ] Tag `seance-02` créé et poussé
+- [X] `php init.php` recrée la base sans erreur
+- [X] Numéro ETU renseigné en tête de journal
+- [X] Journal placé dans `journal/seance-02/` du dépôt public
+- [X] Captures dans `journal/seance-02/captures/`
+- [X] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
+- [X] Tag `seance-02` créé et poussé
