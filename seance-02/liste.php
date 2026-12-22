@@ -9,6 +9,14 @@ $badges = [
   'En panne'   => 'text-bg-danger',
 ];
 
+$q = trim((string) ($_GET['q'] ?? ''));
+$stmt = $pdo->prepare(
+  'SELECT id, reference, designation, etat FROM equipements WHERE designation LIKE ? ORDER BY reference'
+);
+$stmt->execute(['%' . $q . '%']);
+$equipements = $stmt->fetchAll();
+
+
 require __DIR__ . '/inc/header.php';
 ?>
 
@@ -18,6 +26,7 @@ require __DIR__ . '/inc/header.php';
 </div>
 
 <div class="table-responsive">
+  <form method="get" class="mb-3"><input type="search" name="q" value="<?= e($q) ?>"></form>
   <table class="table table-striped table-hover align-middle">
     <thead>
       <tr>

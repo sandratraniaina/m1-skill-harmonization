@@ -56,13 +56,13 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse : La page se charge normalement après (F5). 
+> Réponse : La page se charge normalement après (F5).
 >
 > Sans redirection, après (F5), on retourne sur le formulaire avec une erreur disant que l'équipement est déjà `Prêté`
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :`55 Lignes` éttaient identiques entre mes pages avant factorisation. 
+> Réponse :`55 Lignes` éttaient identiques entre mes pages avant factorisation.
 >
 > `include` emmet seulement un warning si le fichier demandé n'est pas trouvable tandis que `require` afficher une érreur et stope l'execution du code.
 >
@@ -91,11 +91,27 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :
+- **Requête avec concaténation** (copiez la ligne de code) : `$sql = "SELECT id, reference, designation, etat FROM equipements WHERE designation LIKE '%".$q."%' ORDER BY reference";`
 - **Recherche normale** (valeur saisie et résultat) :
+
+  - Valeur saisie: Cam
+  - Résultat: Caméra
 - **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
+
+  - Requête obtenue: `SELECT id, reference, designation, etat FROM equipements WHERE designation LIKE '%' OR '1'='1%' ORDER BY reference`
+  - Résultat affiché: Tout les équipement existant
+  - Explication: Car on a concatené la recherche directement dans la requête alors `' OR '1'='1` n'est plus considérer comme texte mais fait partie de la requête SQL ce qui resulte toujours `true` sur la condition `WHERE` du coup retourn tous les lignes dans la table `equipements`.
 - **Correction appliquée** (copiez la ligne de code) :
-- **Résultat après correction** :
+
+  ```php
+  $q = trim((string) ($_GET['q'] ?? ''));
+  $stmt = $pdo->prepare(
+      'SELECT id, reference, designation, etat FROM equipements WHERE designation LIKE ? ORDER BY reference'
+  );
+  $stmt->execute(['%' . $q . '%']);
+  $equipements = $stmt->fetchAll();
+  ```
+- **Résultat après correction** : Maintenant que `' OR '1'='1` est consideré comme texte dans la requête, les resultats retourné sont normal.
 
 ### Expérience B : faille XSS
 
