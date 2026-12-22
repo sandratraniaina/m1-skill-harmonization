@@ -18,11 +18,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence                          | 1  | 2  | 3  | 4  |
 | ------------------------------------ | -- | -- | -- | -- |
-| Structure d'une page HTML            | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML                      | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap                     | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive                     | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML            | ☐ | ☐ | ☐ | ☒ |
+| Formulaire HTML                      | ☐ | ☐ | ☐ | ☒ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☒ | ☐ |
+| Grille Bootstrap                     | ☐ | ☒ | ☐ | ☐ |
+| Tests responsive                     | ☐ | ☐ | ☐ | ☒ |
 
 ---
 
