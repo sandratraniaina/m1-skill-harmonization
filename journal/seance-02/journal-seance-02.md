@@ -29,15 +29,15 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ## 2. Journal des étapes
 
-| Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
-| ----- | ------ | ------------------- | ----------------------- | ----------------- |
-|       | 1      |                     |                         |                   |
-|       | 2      |                     |                         |                   |
-|       | 3      |                     |                         |                   |
-|       | 4      |                     |                         |                   |
-|       | 5      |                     |                         |                   |
-|       | 6      |                     |                         |                   |
-|       | 7      |                     |                         |                   |
+| Heure | Partie | Actions réalisées                                                                                    | Difficulté rencontrée | Solution trouvée |
+| ----- | ------ | ------------------------------------------------------------------------------------------------------ | ----------------------- | ----------------- |
+| 15:30 | 1      | Completion des trous, test base de données                                                            |                         |                   |
+| 15:43 | 2      | Dynamisation du listes des équipements, ajout badges par rapport à la statut                         |                         |                   |
+| 16:05 | 3      | Dynamisation liste équipement, présélection, validation serveur, gestion des données, redirection. |                         |                   |
+|       | 4      |                                                                                                        |                         |                   |
+|       | 5      |                                                                                                        |                         |                   |
+|       | 6      |                                                                                                        |                         |                   |
+|       | 7      |                                                                                                        |                         |                   |
 
 ### Questions posées par le TP
 
@@ -70,14 +70,14 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ## 3. Tests du formulaire (partie 3)
 
-| Test                                                                                    | Résultat observé | Conforme au cahier des charges ? |
-| --------------------------------------------------------------------------------------- | ------------------ | -------------------------------- |
-| Formulaire vide                                                                         |                    |                                  |
-| E-mail invalide                                                                         |                    |                                  |
-| Retour antérieur à la sortie                                                          |                    |                                  |
-| Prêt valide : prêt enregistré, état de l'équipement modifié                       |                    |                                  |
-| Actualisation (F5) après enregistrement                                                |                    |                                  |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement |                    |                                  |
+| Test                                                                                    | Résultat observé                                                                | Conforme au cahier des charges ? |
+| --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | -------------------------------- |
+| Formulaire vide                                                                         | Les erreurs concernant chaque champs sont affichées                              | Oui                              |
+| E-mail invalide                                                                         | Une erreur affichant que l'email n'est pas valide                                 | Oui                              |
+| Retour antérieur à la sortie                                                          | Affiche la liste des équipements et le status change                             | Oui                              |
+| Prêt valide : prêt enregistré, état de l'équipement modifié                       | L'état change                                                                    | Oui                              |
+| Actualisation (F5) après enregistrement                                                | Si pas de redirection, érreur disant que l'équipement n'est pas dispo (Prêté) | Oui                              |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | Érreur disant que l'équipement n'est pas dispo (Prêté)                        | Oui                              |
 
 ---
 
@@ -107,13 +107,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Partie / niveau** : Partie 3, niveau 2
+- **Essai seul avant le prompt** (durée, résultat) : Logique POST et transactions PDO
+- **Prompt envoyé** : Demande de mise en place de `formulaire.php`
+- **Réponse retenue** (résumé) : Validation côté serveur (`trim`, `filter_var`, `DateTimeImmutable`, vérification de l'état en base), insertion + mise à jour `Prêté` dans une transaction PDO, et redirection `303 See Other` (PRG)
+- **Réponse rejetée ou modifiée**, avec la raison : Alignement sur mon schéma (`date_retour_prevue` et `$_GET['equipement']`), filtrage du `<select>` sur `etat == 'Disponible'`, redirection vers `liste.php` (adaptée à l'étape en cours), ajout temporaire de `$e` dans le message d'erreur pour le debug local, et HTML/layout conservé dans le fichier (à refactoriser dans `inc/header.php` et `inc/footer.php` avant le rendu final)
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :Relecture du code et tests dans le navigateur (champs vides/invalides, création d'un prêt, `F5` , tentative de contournement d'état)
+- **Apprentissage** (une phrase, avec vos mots) :Valider côté serveur, encapsuler l'écriture et le changement d'état dans une transaction PDO,
 
 ### Échange n° 2
 
