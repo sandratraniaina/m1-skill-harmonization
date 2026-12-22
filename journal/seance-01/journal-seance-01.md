@@ -30,14 +30,14 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 Une ligne par étape, remplie pendant le travail.
 
-| Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
-| ----- | ------ | ------------------- | ----------------------- | ----------------- |
-|       | 1      |                     |                         |                   |
-|       | 2      |                     |                         |                   |
-|       | 3      |                     |                         |                   |
-|       | 4      |                     |                         |                   |
-|       | 5      |                     |                         |                   |
-|       | 6      |                     |                         |                   |
+| Heure | Partie | Actions réalisées                                                                                     | Difficulté rencontrée | Solution trouvée |
+| ----- | ------ | ------------------------------------------------------------------------------------------------------- | ----------------------- | ----------------- |
+| 10:03 | 1      | Complétion des trous du fichier HTMl initiale, ajout de 3 autres équipement, validation du code HTML |                         |                   |
+|       | 2      |                                                                                                         |                         |                   |
+|       | 3      |                                                                                                         |                         |                   |
+|       | 4      |                                                                                                         |                         |                   |
+|       | 5      |                                                                                                         |                         |                   |
+|       | 6      |                                                                                                         |                         |                   |
 
 ### Questions posées par le TP
 
