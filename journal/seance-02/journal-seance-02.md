@@ -50,7 +50,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse :  **``<?= ... ?>``** est une form courte de ``<?php echo ... ?>`` mais la différence est que `` `<?= ... ?> `` est notamment utilisé sur du code HTML pour écrire du code plus courte et plus lisible tandis que `<?php echo ... ?>` est utilisé partout dans du code php.
+>
+> `(int)` devant `$eq['id']` car on veut s'assurer d'affier un nombre entier dans l'URL.
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
