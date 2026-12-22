@@ -56,11 +56,17 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : La page se charge normalement après (F5). 
+>
+> Sans redirection, après (F5), on retourne sur le formulaire avec une erreur disant que l'équipement est déjà `Prêté`
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse :`55 Lignes` éttaient identiques entre mes pages avant factorisation. 
+>
+> `include` emmet seulement un warning si le fichier demandé n'est pas trouvable tandis que `require` afficher une érreur et stope l'execution du code.
+>
+> Ce qui est fragile dans le partage de variables entre fichiers, c'est le risque de casser la page si on oublie d'initialiser les variable, le desordre d'inclusion ou même le rennomage des variables.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
